@@ -1,0 +1,23 @@
+GNU GENERAL PUBLIC LICENSE, Version 3 (GPL-3.0)
+
+Copyright (C) 2026 the contributors of this project.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full license text is available at: https://www.gnu.org/licenses/gpl-3.0.txt
+
+---
+
+This project contains ONLY original code (the three LD_PRELOAD bridges, the
+install/recovery scripts and the card tool) plus a textual patch definition.
+It ships NO manufacturer (VW) files: no firmware, no stock binaries, no dumps.
+Each user applies the patch to their own, legally owned device.
+
+NO WARRANTY. Modifying a car head unit is at your own risk.

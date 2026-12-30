@@ -1,0 +1,16 @@
+#!/bin/sh
+# waa Dauerbetrieb: MirrorLinkApp mit Zusatz, solange $W/dauer da ist und kein $W/aus.
+# Absturzschutz: jeder Start zaehlt $W/start_ml hoch; die Bruecke setzt nach 120 s stabil zurueck.
+# Ab 3 Starts ohne Zuruecksetzen -> nur noch Original.
+W=/extbin/apps/waa
+Z=$W/start_ml
+if [ -f $W/dauer ] && [ ! -f $W/aus ] && [ -f $W/waa_ml.so ]; then
+  N=0; [ -f $Z ] && N=$(cat $Z)
+  case "$N" in
+    0|1|2) echo $((N+1)) > $Z; sync
+      LD_PRELOAD=$W/waa_ml.so; export LD_PRELOAD
+      exec /extbin/apps/bin/MirrorLinkApp.real "$@" ;;
+  esac
+  echo "$(date) MirrorLinkApp: 3 Starts ohne Stabilitaet -> Original" >> $W/dauer_aus.log
+fi
+exec /extbin/apps/bin/MirrorLinkApp.real "$@"

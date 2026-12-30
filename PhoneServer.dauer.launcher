@@ -1,0 +1,16 @@
+#!/bin/sh
+# waa Dauerbetrieb: PhoneServer mit Zusatz, solange $W/dauer da ist und kein $W/aus.
+# Absturzschutz: jeder Start zaehlt $W/start_ps hoch; die Bruecke setzt nach 120 s stabil zurueck.
+# Ab 3 Starts ohne Zuruecksetzen -> nur noch Original.
+W=/extbin/apps/waa
+Z=$W/start_ps
+if [ -f $W/dauer ] && [ ! -f $W/aus ] && [ -f $W/waa_devctl.so ] && [ -f $W/PhoneServer_patched ]; then
+  N=0; [ -f $Z ] && N=$(cat $Z)
+  case "$N" in
+    0|1|2) echo $((N+1)) > $Z; sync
+      LD_PRELOAD=$W/waa_devctl.so; export LD_PRELOAD
+      exec /extbin/apps/waa/PhoneServer_patched "$@" ;;
+  esac
+  echo "$(date) PhoneServer: 3 Starts ohne Stabilitaet -> Original" >> $W/dauer_aus.log
+fi
+exec /extbin/apps/waa/PhoneServer "$@"
